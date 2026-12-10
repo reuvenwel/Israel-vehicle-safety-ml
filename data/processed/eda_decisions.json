@@ -1,0 +1,89 @@
+{
+  "target": "ramat_eivzur_betihuty",
+  "group_key": [
+    "tozeret_cd",
+    "kinuy_mishari"
+  ],
+  "id_cols": [
+    "tozeret_cd",
+    "degem_cd",
+    "degem_nm",
+    "kinuy_mishari",
+    "tozar",
+    "sug_degem",
+    "tozeret_nm",
+    "kvuzat_agra_cd",
+    "sug_tkina_cd",
+    "sug_mamir_cd",
+    "delek_cd",
+    "hanaa_cd",
+    "technologiat_hanaa_cd"
+  ],
+  "num_tech": [
+    "shnat_yitzur",
+    "nefah_manoa",
+    "mishkal_kolel",
+    "koah_sus",
+    "mispar_moshavim",
+    "mispar_dlatot",
+    "kosher_grira_im_blamim",
+    "kosher_grira_bli_blamim",
+    "mispar_kariot_avir",
+    "mispar_halonot_hashmal"
+  ],
+  "cat_tech": [
+    "tozeret_eretz_nm",
+    "merkav",
+    "delek_nm",
+    "hanaa_nm",
+    "technologiat_hanaa_nm",
+    "sug_tkina_nm",
+    "sug_mamir_nm",
+    "ramat_gimur"
+  ],
+  "comfort": [
+    "mazgan_ind",
+    "abs_ind",
+    "hege_koah_ind",
+    "automatic_ind",
+    "halon_bagg_ind",
+    "galgaley_sagsoget_kala_ind",
+    "argaz_ind",
+    "bakarat_yatzivut_ind"
+  ],
+  "adas": [
+    "bakarat_stiya_menativ_ind",
+    "nitur_merhak_milfanim_ind",
+    "zihuy_beshetah_nistar_ind",
+    "bakarat_shyut_adaptivit_ind",
+    "zihuy_holchey_regel_ind",
+    "maarechet_ezer_labalam_ind",
+    "matzlemat_reverse_ind",
+    "hayshaney_lahatz_avir_batzmigim_ind",
+    "hayshaney_hagorot_ind",
+    "teura_automatit_benesiya_kadima_ind",
+    "shlita_automatit_beorot_gvohim_ind",
+    "zihuy_matzav_hitkarvut_mesukenet_ind",
+    "zihuy_tamrurey_tnua_ind",
+    "zihuy_rechev_do_galgali",
+    "bakarat_stiya_activ_s",
+    "blima_otomatit_nesia_leahor",
+    "bakarat_mehirut_isa",
+    "blimat_hirum_lifnei_holhei_regel_ofanaim",
+    "hitnagshut_cad_shetah_met",
+    "alco_lock"
+  ],
+  "leakage": [
+    "nikud_betihut"
+  ],
+  "extra_numeric_try": [
+    "madad_yarok",
+    "kvutzat_zihum"
+  ],
+  "zero_means_missing": [
+    "mishkal_kolel",
+    "koah_sus",
+    "mispar_moshavim",
+    "mispar_dlatot"
+  ]
+}
