@@ -63,8 +63,8 @@ Run the notebooks in order (01 → 05). Each notebook saves its figures to `figu
 | Notebook | Status |
 |---|---|
 | 01_eda | done – decisions saved to `data/processed/eda_decisions.json` |
-| 02_preprocessing | next |
-| 03_classification | planned |
+| 02_preprocessing | done – clean data `data/processed/vehicles_clean.zip`, locked test split `split.json`, baseline macro-F1 0.38 (logistic regression, GroupKFold) |
+| 03_classification | next |
 | 04_clustering | planned |
 | 05_anomaly_detection | optional |
 
