@@ -1,0 +1,4 @@
+model,split,macro-F1,macro-F1 std,accuracy
+Dummy (most frequent),by model (GroupKFold),0.06366911259379546,0.00497986092960181,0.3426336358282976
+Logistic Regression,by model (GroupKFold),0.38379616386645615,0.021419478831693407,0.4416354763787401
+Logistic Regression,random rows (StratifiedKFold),0.5139015932023555,0.0037742966756361103,0.5354431608524275
