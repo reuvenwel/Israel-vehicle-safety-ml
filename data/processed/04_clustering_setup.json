@@ -1,0 +1,31 @@
+{
+  "chosen_algorithm": "KMeans",
+  "K": 8,
+  "features": [
+    "log_koah_sus",
+    "log_mishkal_kolel",
+    "log_nefah_manoa",
+    "log_kosher_grira_im_blamim",
+    "mispar_moshavim",
+    "mispar_dlatot",
+    "mispar_kariot_avir",
+    "mispar_halonot_hashmal",
+    "comfort_count",
+    "fuel_diesel",
+    "fuel_electric",
+    "fuel_hybrid",
+    "fuel_petrol",
+    "body_SUV",
+    "body_commercial",
+    "body_family",
+    "body_hatchback",
+    "body_sedan",
+    "body_sport",
+    "awd"
+  ],
+  "sample_size_for_metrics": 8000,
+  "dbscan": {
+    "eps": 2.344,
+    "min_samples": 50
+  }
+}
