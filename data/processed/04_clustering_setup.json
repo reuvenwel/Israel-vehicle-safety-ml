@@ -1,6 +1,6 @@
 {
   "chosen_algorithm": "KMeans",
-  "K": 8,
+  "K": 7,
   "features": [
     "log_koah_sus",
     "log_mishkal_kolel",
@@ -24,8 +24,10 @@
     "awd"
   ],
   "sample_size_for_metrics": 8000,
+  "sample": "stratified by body x fuel group",
+  "pca_components_90pct": 9,
   "dbscan": {
-    "eps": 2.344,
+    "eps": 2.329,
     "min_samples": 50
   }
 }
