@@ -64,8 +64,8 @@ Run the notebooks in order (01 → 05). Each notebook saves its figures to `figu
 |---|---|
 | 01_eda | done – decisions saved to `data/processed/eda_decisions.json` |
 | 02_preprocessing | done – clean data `data/processed/vehicles_clean.zip`, locked test split `split.json`, baseline macro-F1 0.39 (logistic regression, GroupKFold); trim-level features (dictionary, relative-to-model, TF-IDF) in `feature_sets.json` |
-| 03_classification | done – HistGradientBoosting (class weights, tuned): macro-F1 0.47 CV / 0.53 locked test (baseline LR 0.39 / 0.44); ADAS ceiling experiment 0.74 |
-| 04_clustering | done – K-Means, Gaussian Mixture, Agglomerative (Ward), DBSCAN on all 100,065 cars; K chosen by silhouette; market is mostly a continuum, clusters explain safety level only partly (electric SUVs highest) |
+| 03_classification | done – 5 course models (LR, SVM, KNN, decision tree, MLP; SMOTE/ADASYN) plateau at macro-F1 ≈ 0.40; tree ensembles (RF, XGBoost, HistGradientBoosting) reach 0.46. Main model: HistGradientBoosting (class weights): 0.46 CV / 0.53 locked test; ADAS ceiling 0.73 |
+| 04_clustering | done – K-Means, Gaussian Mixture, Agglomerative (Ward), DBSCAN on all 100,065 cars; K chosen by elbow + silhouette, compared with silhouette and ARI; market is mostly a continuum, clusters explain safety level only partly (electric SUVs highest) |
 | 05_anomaly_detection | optional |
 
 ## GenAI usage
