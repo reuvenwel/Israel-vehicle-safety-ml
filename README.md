@@ -26,44 +26,49 @@ Israel-vehicle-safety-ml/
 ├── README.md
 ├── requirements.txt
 ├── data/
-│   ├── raw/          # original CSV from data.gov.il (unchanged)
-│   └── processed/    # cleaned data produced by the notebooks
+│   ├── raw/          # original data from data.gov.il (zipped, unchanged)
+│   └── processed/    # clean data, locked test split and results saved by the notebooks
 ├── notebooks/
-│   ├── 01_eda.ipynb
-│   ├── 02_preprocessing.ipynb
-│   ├── 03_classification.ipynb      # >= 5 classification models
-│   └── 04_clustering.ipynb          # >= 3 clustering models
-├── figures/          # all figures used in the report
-└── reports/          # project proposal and final write-up (PDF)
+│   ├── 01_eda.ipynb              # exploratory data analysis and decisions
+│   ├── 02_preprocessing.ipynb    # cleaning, feature engineering, split, baseline
+│   ├── 03_classification.ipynb   # 9 classification models, imbalance, tuning, final test
+│   └── 04_clustering.ipynb       # 4 clustering algorithms + K-Means on PCA
+└── figures/          # all figures produced by the notebooks
 ```
 
 ## Pipeline
-1. **EDA** – data types, missing values, duplicates, target distribution, visualizations.
-2. **Preprocessing** – split by vehicle model first (`GroupKFold`, group = manufacturer +
-   commercial name, so no model appears in both train and test), then imputation, one-hot
-   encoding and scaling inside a scikit-learn `Pipeline` (fitted on train only). Leakage:
-   `nikud_betihut` maps one-to-one onto the target and is dropped; the 20 driver-assistance
-   (ADAS) columns are used only in a dedicated experiment.
-3. **Classification** – at least 5 models (e.g., Logistic Regression, Decision Tree,
-   Random Forest, KNN, XGBoost, MLP), class-imbalance handling, hyper-parameter tuning,
-   evaluation with Precision / Recall / macro-F1 and confusion matrices.
-4. **Clustering** – at least 3 models (K-Means, Agglomerative/Ward, DBSCAN or GMM),
-   choosing k with the elbow and silhouette methods, PCA / t-SNE visualization.
+1. **EDA** – column groups, missing values, target distribution (8 imbalanced levels), leakage
+   check, definition of a vehicle model, features vs. target.
+2. **Preprocessing** – cleaning (unknown-fuel rows dropped, impossible zeros → missing),
+   trim-level features (dictionary, relative-to-model, TF-IDF + SVD), locked test set of 636
+   models split by model (`GroupKFold`, group = manufacturer + commercial name).
+   Imputation, one-hot encoding and scaling run inside a scikit-learn `Pipeline` fitted on
+   train folds only. Leakage: `nikud_betihut` maps one-to-one onto the target and is dropped;
+   the 20 driver-assistance (ADAS) columns are used only in a dedicated experiment.
+3. **Classification** – Logistic Regression, linear SVM, KNN, Decision Tree, MLP
+   (none / SMOTE / ADASYN, tuned), MLP regression (ordinal), Random Forest, XGBoost,
+   HistGradientBoosting. Metrics: macro-F1 (main), accuracy, MAE, quadratic weighted kappa;
+   confusion matrix and permutation importance.
+4. **Clustering** – K-Means, Gaussian Mixture, Agglomerative (Ward), DBSCAN, and K-Means after
+   PCA on 20 standardized features of all 100,065 cars. K chosen by elbow + silhouette;
+   algorithms compared with silhouette and ARI.
 
 ## How to run
 ```bash
 pip install -r requirements.txt
 jupyter notebook notebooks/
 ```
-Run the notebooks in order (01 → 04). Each notebook saves its figures to `figures/`.
+Run the notebooks in order (01 → 04). Each notebook reads the outputs of the previous one from
+`data/processed/` and saves its figures to `figures/`. Every notebook also has an
+"Open in Colab" badge; in Colab the setup cell clones this repository.
 
-## Status
-| Notebook | Status |
+## Results
+| Notebook | Main result |
 |---|---|
-| 01_eda | done – decisions saved to `data/processed/eda_decisions.json` |
-| 02_preprocessing | done – clean data `data/processed/vehicles_clean.zip`, locked test split `split.json`, baseline macro-F1 0.39 (logistic regression, GroupKFold); trim-level features (dictionary, relative-to-model, TF-IDF) in `feature_sets.json` |
-| 03_classification | done – 5 course models (LR, SVM, KNN, decision tree, MLP; SMOTE/ADASYN) plateau at macro-F1 ≈ 0.40; tree ensembles (RF, XGBoost, HistGradientBoosting) reach 0.46. Main model: HistGradientBoosting (class weights): 0.46 CV / 0.53 locked test; ADAS ceiling 0.73 |
-| 04_clustering | done – K-Means, Gaussian Mixture, Agglomerative (Ward), DBSCAN on all 100,065 cars; K chosen by elbow + silhouette, compared with silhouette and ARI; market is mostly a continuum, clusters explain safety level only partly (electric SUVs highest) |
+| 01_eda | 47,830 labeled rows; level 2 = 33.8%, level 8 = 1.6%; decisions saved to `data/processed/eda_decisions.json` |
+| 02_preprocessing | 100,065 clean rows; baseline logistic regression macro-F1 0.39 split by model vs. 0.53 with a random split (inflated) |
+| 03_classification | Course models plateau at macro-F1 ≈ 0.40; HistGradientBoosting (main model) 0.46 CV / **0.53 on the locked test set** (QWK 0.81, 85% within one level); with ADAS columns 0.73 |
+| 04_clustering | 7 segments (K-Means); weak structure (silhouette 0.24); segments explain safety level only partly (ARI 0.03), electric SUVs highest (mean level 4.6) |
 
 ## GenAI usage
 Following the course rules, every code segment written or edited with a GenAI tool is
