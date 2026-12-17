@@ -8,5 +8,9 @@ File: `data/raw/vehicles_wltp.zip` (zipped CSV, read directly by pandas; the unz
 Target: `ramat_eivzur_betihuty` (safety-equipment level 1–8, available for 47,830 rows).
 Leakage: `nikud_betihut` (safety score) maps one-to-one onto the target and must be dropped.
 
-Column names in the original file are Hebrew transliterations. A readable column dictionary
-should be added here once the data is explored in `01_eda.ipynb`.
+Column names in the original file are Hebrew transliterations. `01_eda.ipynb` sorts the 94
+columns into groups (identifiers, technical numeric, technical categorical, basic equipment,
+ADAS, leakage, target) and saves them to `processed/eda_decisions.json`.
+
+`processed/` holds the outputs of the notebooks: the clean table (`vehicles_clean.zip`), the
+locked test split (`split.json`), feature definitions (`feature_sets.json`) and result tables.
