@@ -32,7 +32,7 @@ Israel-vehicle-safety-ml/
 │   ├── 01_eda.ipynb              # exploratory data analysis and decisions
 │   ├── 02_preprocessing.ipynb    # cleaning, feature engineering, split, baseline
 │   ├── 03_classification.ipynb   # 9 classification models, imbalance, tuning, final test
-│   └── 04_clustering.ipynb       # 4 clustering algorithms + K-Means on PCA
+│   └── 04_clustering.ipynb       # 4 clustering algorithms + K-Means on PCA, stability check
 └── figures/          # all figures produced by the notebooks
 ```
 
@@ -68,7 +68,7 @@ Run the notebooks in order (01 → 04). Each notebook reads the outputs of the p
 | 01_eda | 47,830 labeled rows; level 2 = 33.8%, level 8 = 1.6%; decisions saved to `data/processed/eda_decisions.json` |
 | 02_preprocessing | 100,065 clean rows; baseline logistic regression macro-F1 0.39 split by model vs. 0.53 with a random split (inflated) |
 | 03_classification | Course models plateau at macro-F1 ≈ 0.40; HistGradientBoosting (main model) 0.46 CV / **0.53 on the locked test set** (QWK 0.81, 85% within one level); with ADAS columns 0.73 |
-| 04_clustering | 7 segments (K-Means); weak structure (silhouette 0.24); segments explain safety level only partly (ARI 0.03), electric SUVs highest (mean level 4.6) |
+| 04_clustering | 7 segments (K-Means); weak structure (silhouette 0.24); stable across random seeds (ARI 0.99 with `n_init=10`), K=7 and K=8 almost tied; segments explain safety level only partly (ARI 0.03), electric SUVs highest (mean level 4.6) |
 
 ## GenAI usage
 Following the course rules, every code segment written or edited with a GenAI tool is
