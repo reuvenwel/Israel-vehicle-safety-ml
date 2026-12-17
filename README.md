@@ -32,8 +32,7 @@ Israel-vehicle-safety-ml/
 │   ├── 01_eda.ipynb
 │   ├── 02_preprocessing.ipynb
 │   ├── 03_classification.ipynb      # >= 5 classification models
-│   ├── 04_clustering.ipynb          # >= 3 clustering models
-│   └── 05_anomaly_detection.ipynb   # optional
+│   └── 04_clustering.ipynb          # >= 3 clustering models
 ├── figures/          # all figures used in the report
 └── reports/          # project proposal and final write-up (PDF)
 ```
@@ -50,14 +49,13 @@ Israel-vehicle-safety-ml/
    evaluation with Precision / Recall / macro-F1 and confusion matrices.
 4. **Clustering** – at least 3 models (K-Means, Agglomerative/Ward, DBSCAN or GMM),
    choosing k with the elbow and silhouette methods, PCA / t-SNE visualization.
-5. **Anomaly detection (optional)** – Isolation Forest, LOF.
 
 ## How to run
 ```bash
 pip install -r requirements.txt
 jupyter notebook notebooks/
 ```
-Run the notebooks in order (01 → 05). Each notebook saves its figures to `figures/`.
+Run the notebooks in order (01 → 04). Each notebook saves its figures to `figures/`.
 
 ## Status
 | Notebook | Status |
@@ -66,7 +64,6 @@ Run the notebooks in order (01 → 05). Each notebook saves its figures to `figu
 | 02_preprocessing | done – clean data `data/processed/vehicles_clean.zip`, locked test split `split.json`, baseline macro-F1 0.39 (logistic regression, GroupKFold); trim-level features (dictionary, relative-to-model, TF-IDF) in `feature_sets.json` |
 | 03_classification | done – 5 course models (LR, SVM, KNN, decision tree, MLP; SMOTE/ADASYN) plateau at macro-F1 ≈ 0.40; tree ensembles (RF, XGBoost, HistGradientBoosting) reach 0.46. Main model: HistGradientBoosting (class weights): 0.46 CV / 0.53 locked test; ADAS ceiling 0.73 |
 | 04_clustering | done – K-Means, Gaussian Mixture, Agglomerative (Ward), DBSCAN on all 100,065 cars; K chosen by elbow + silhouette, compared with silhouette and ARI; market is mostly a continuum, clusters explain safety level only partly (electric SUVs highest) |
-| 05_anomaly_detection | optional |
 
 ## GenAI usage
 Following the course rules, every code segment written or edited with a GenAI tool is
