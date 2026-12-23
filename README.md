@@ -31,7 +31,7 @@ Israel-vehicle-safety-ml/
 ├── notebooks/
 │   ├── 01_eda.ipynb              # exploratory data analysis and decisions
 │   ├── 02_preprocessing.ipynb    # cleaning, feature engineering, split, baseline
-│   ├── 03_classification.ipynb   # 9 classification models, imbalance, tuning, final test
+│   ├── 03_classification.ipynb   # 8 classification models, imbalance, tuning, final test
 │   └── 04_clustering.ipynb       # 4 clustering algorithms + K-Means on PCA, stability check
 └── figures/          # all figures produced by the notebooks
 ```
@@ -45,7 +45,7 @@ Israel-vehicle-safety-ml/
    Imputation, one-hot encoding and scaling run inside a scikit-learn `Pipeline` fitted on
    train folds only. Leakage: `nikud_betihut` maps one-to-one onto the target and is dropped;
    the 20 driver-assistance (ADAS) columns are used only in a dedicated experiment.
-3. **Classification** – Logistic Regression, linear SVM, KNN, Decision Tree, MLP
+3. **Classification** – Logistic Regression, KNN, Decision Tree, MLP
    (none / SMOTE / ADASYN, tuned), MLP regression (ordinal), Random Forest, XGBoost,
    HistGradientBoosting. Metrics: macro-F1 (main), accuracy, MAE, quadratic weighted kappa;
    confusion matrix and permutation importance.
