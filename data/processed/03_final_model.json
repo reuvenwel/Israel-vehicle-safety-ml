@@ -2,8 +2,8 @@
   "main_model": "HistGradientBoostingClassifier (class_weight=balanced, max_iter=200, native categorical)",
   "features": "feature_sets.json (no ADAS)",
   "test_scores": {
-    "macro-F1": 0.5309,
-    "accuracy": 0.5842,
+    "macro-F1": 0.5307,
+    "accuracy": 0.5839,
     "MAE": 0.6918,
     "QWK": 0.8059
   },
@@ -19,9 +19,9 @@
     "random_state": 42
   },
   "best_course_test_scores": {
-    "macro-F1": 0.4304,
-    "accuracy": 0.5047,
-    "MAE": 0.9095,
-    "QWK": 0.7097
+    "macro-F1": 0.4332,
+    "accuracy": 0.503,
+    "MAE": 0.9065,
+    "QWK": 0.7104
   }
 }
