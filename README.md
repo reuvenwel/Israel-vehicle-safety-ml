@@ -31,9 +31,10 @@ Israel-vehicle-safety-ml/
 ├── notebooks/
 │   ├── 01_eda.ipynb              # exploratory data analysis and decisions
 │   ├── 02_preprocessing.ipynb    # cleaning, feature engineering, split, baseline
-│   ├── 03_classification.ipynb   # 8 classification models, imbalance, tuning, final test
+│   ├── 03_classification.ipynb   # 7 classification models, imbalance, tuning, sensitivity checks, final test
 │   └── 04_clustering.ipynb       # 4 clustering algorithms + K-Means on PCA, stability check
-└── figures/          # all figures produced by the notebooks
+├── figures/          # all figures produced by the notebooks
+└── report/           # final report (PDF, Hebrew)
 ```
 
 ## Pipeline
@@ -48,7 +49,8 @@ Israel-vehicle-safety-ml/
 3. **Classification** – Logistic Regression, KNN, Decision Tree, MLP
    (none / SMOTE / ADASYN, tuned), MLP regression (ordinal), Random Forest, XGBoost,
    HistGradientBoosting. Metrics: macro-F1 (main), accuracy, MAE, quadratic weighted kappa;
-   confusion matrix and permutation importance.
+   confusion matrix and permutation importance. Sensitivity checks: K in KNN, tree depth and
+   number of MLP layers.
 4. **Clustering** – K-Means, Gaussian Mixture, Agglomerative (Ward), DBSCAN, and K-Means after
    PCA on 20 standardized features of all 100,065 cars. K chosen by elbow + silhouette;
    algorithms compared with silhouette and ARI.
