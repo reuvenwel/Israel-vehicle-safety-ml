@@ -84,5 +84,8 @@ wrapped with comments:
 ## Team
 | Name | Contribution |
 |------|--------------|
-| Reuven Waltfreid | |
-| Elia Miller | |
+| Reuven Waltfreid | Data cleaning, trim-level features, baseline model, comparison of split methods |
+| Elia Miller | Classifier comparison, network tuning, imbalance methods, clustering, figures |
+
+Most of the work was done jointly: choosing the dataset, research questions, data-quality checks,
+experiment design, error analysis, conclusions and the report.
